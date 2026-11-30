@@ -1,6 +1,7 @@
 import { BR_TIMEZONES } from '@agendei/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router';
+import { BusinessHeader } from './components/BusinessHeader';
 import { ServiceList } from './components/ServiceList';
 import { WorkingHoursTable } from './components/WorkingHoursTable';
 import { businessBySlugQuery } from './data/business.queries';
@@ -44,7 +45,7 @@ export function BusinessPage() {
   return (
     <article className="space-y-8">
       <title>{`${business.name} · Agendei`}</title>
-      <h1 className="text-3xl font-bold">{business.name}</h1>
+      <BusinessHeader business={business} />
 
       <section aria-labelledby="services-title">
         <h2 id="services-title" className="mb-3 text-lg font-semibold">

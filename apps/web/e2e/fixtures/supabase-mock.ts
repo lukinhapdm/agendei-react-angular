@@ -28,6 +28,11 @@ export class SupabaseMock {
     name: 'Barbearia Demo',
     slug: 'barbearia-demo',
     timezone: 'America/Sao_Paulo',
+    description: null,
+    phone: null,
+    phone_is_whatsapp: false,
+    address: null,
+    logo_url: null,
   };
   readonly services = [
     { id: 'svc-barba', name: 'Barba', duration_min: 20, price_cents: 3000 },

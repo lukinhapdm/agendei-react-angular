@@ -10,4 +10,5 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/services', label: 'Serviços', icon: 'content_cut' },
   { path: '/schedule', label: 'Horários', icon: 'schedule' },
   { path: '/customers', label: 'Clientes', icon: 'group' },
+  { path: '/business', label: 'Meu negócio', icon: 'storefront' },
 ];
