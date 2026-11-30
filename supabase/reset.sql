@@ -18,6 +18,9 @@ begin
   -- O cascade de auth.users remove profiles, identities e sessões
   delete from auth.users where id <> all (v_keep);
 
+  -- Limpa dados pessoais digitados nos testes; o seed.sql preenche com valores fictícios
+  update public.profiles set full_name = null, phone = null;
+
   update public.profiles set role = 'owner' where id = (
     select id from auth.users where email = 'dono@agendei.dev'
   );
