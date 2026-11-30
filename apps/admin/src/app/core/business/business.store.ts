@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import type { Tables, TablesInsert } from '@agendei/shared';
+import type { Tables, TablesInsert, TablesUpdate } from '@agendei/shared';
 import { SupabaseService } from '../supabase/supabase.service';
 import { AuthService } from '../auth/auth.service';
 
@@ -55,4 +55,56 @@ export class BusinessStore {
     this.loadedForUserId = ownerId;
     return data;
   }
+
+  async update(changes: BusinessProfileChanges): Promise<Business> {
+    const id = this.requireBusinessId();
+    const { data, error } = await this.supabase
+      .from('businesses')
+      .update(changes)
+      .eq('id', id)
+      .select()
+      .single();
+    if (error) throw error;
+
+    this.business.set(data);
+    return data;
+  }
+
+  // Envia a logo para o Storage e devolve a URL pública; o nome muda a cada envio para furar o cache
+  async uploadLogo(file: File): Promise<string> {
+    const id = this.requireBusinessId();
+    const ext = file.name.split('.').pop()?.toLowerCase() || 'png';
+    const path = `${id}/logo-${Date.now()}.${ext}`;
+
+    const { error } = await this.supabase.storage
+      .from(LOGO_BUCKET)
+      .upload(path, file, { contentType: file.type });
+    if (error) throw error;
+
+    return this.supabase.storage.from(LOGO_BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+
+  // Remove arquivos antigos da pasta do negócio, mantendo só a logo atual
+  async cleanupLogos(keepUrl: string | null): Promise<void> {
+    const id = this.requireBusinessId();
+    const bucket = this.supabase.storage.from(LOGO_BUCKET);
+    const { data } = await bucket.list(id);
+    const stale = (data ?? [])
+      .map((f) => `${id}/${f.name}`)
+      .filter((path) => !keepUrl?.endsWith(path));
+    if (stale.length) await bucket.remove(stale);
+  }
+
+  private requireBusinessId(): string {
+    const id = this.business()?.id;
+    if (!id) throw new Error('no_business');
+    return id;
+  }
 }
+
+const LOGO_BUCKET = 'business-logos';
+
+export type BusinessProfileChanges = Pick<
+  TablesUpdate<'businesses'>,
+  'name' | 'timezone' | 'description' | 'phone' | 'phone_is_whatsapp' | 'address' | 'logo_url'
+>;

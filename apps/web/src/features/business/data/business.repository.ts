@@ -2,7 +2,7 @@ import { supabase } from '../../../core/supabase/client';
 
 // Embeds trazem negócio, serviços e expediente numa única requisição
 const PUBLIC_BUSINESS_SELECT = `
-  id, name, slug, timezone,
+  id, name, slug, timezone, description, phone, phone_is_whatsapp, address, logo_url,
   services ( id, name, duration_min, price_cents ),
   working_hours ( weekday, start_time, end_time )
 `;

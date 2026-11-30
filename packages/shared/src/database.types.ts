@@ -64,6 +64,11 @@ export type Database = {
       };
       businesses: {
         Row: {
+          address: string | null;
+          description: string | null;
+          logo_url: string | null;
+          phone: string | null;
+          phone_is_whatsapp: boolean;
           created_at: string;
           id: string;
           name: string;
@@ -73,6 +78,11 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          address?: string | null;
+          description?: string | null;
+          logo_url?: string | null;
+          phone?: string | null;
+          phone_is_whatsapp?: boolean;
           created_at?: string;
           id?: string;
           name: string;
@@ -81,6 +91,11 @@ export type Database = {
           timezone?: string;
         };
         Update: {
+          address?: string | null;
+          description?: string | null;
+          logo_url?: string | null;
+          phone?: string | null;
+          phone_is_whatsapp?: boolean;
           created_at?: string;
           id?: string;
           name?: string;

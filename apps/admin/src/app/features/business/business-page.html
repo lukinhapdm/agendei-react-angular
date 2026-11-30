@@ -1,0 +1,118 @@
+<h1>Meu negócio</h1>
+
+@if (business(); as b) {
+  <form [formGroup]="form" (ngSubmit)="submit()" class="layout">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Logo</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="logo">
+        @if (logoPreview(); as src) {
+          <img [src]="src" alt="Logo do negócio" class="logo-img" />
+        } @else {
+          <div class="logo-img placeholder" aria-hidden="true">
+            <mat-icon>storefront</mat-icon>
+          </div>
+        }
+        <div class="logo-actions">
+          <input
+            #fileInput
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            hidden
+            (change)="onLogoSelected($event)"
+          />
+          <button mat-stroked-button type="button" (click)="fileInput.click()">
+            <mat-icon>upload</mat-icon>
+            {{ logoPreview() ? 'Trocar' : 'Enviar' }} logo
+          </button>
+          @if (logoPreview()) {
+            <button mat-button type="button" (click)="removeLogo()">Remover</button>
+          }
+          <p class="hint">PNG, JPG ou WEBP, até 2 MB.</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Informações</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="fields">
+        <mat-form-field>
+          <mat-label>Nome do negócio</mat-label>
+          <input matInput formControlName="name" />
+          @if (form.controls.name.hasError('required')) {
+            <mat-error>Informe o nome.</mat-error>
+          } @else if (form.controls.name.invalid) {
+            <mat-error>Use entre 2 e 80 caracteres.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="slug" role="note">
+          <mat-icon>lock</mat-icon>
+          <div>
+            <strong>Endereço da página: /b/{{ b.slug }}</strong>
+            <p>
+              O endereço não pode ser alterado, para que links já compartilhados com seus clientes
+              continuem funcionando.
+            </p>
+          </div>
+        </div>
+
+        <mat-form-field>
+          <mat-label>Descrição</mat-label>
+          <textarea
+            matInput
+            formControlName="description"
+            rows="4"
+            maxlength="500"
+            placeholder="Conte aos clientes o que seu negócio oferece"
+          ></textarea>
+          <mat-hint align="end">{{ form.controls.description.value.length }}/500</mat-hint>
+        </mat-form-field>
+
+        <div class="row">
+          <mat-form-field>
+            <mat-label>Telefone</mat-label>
+            <input
+              matInput
+              formControlName="phone"
+              type="tel"
+              inputmode="tel"
+              placeholder="(11) 91234-5678"
+            />
+            @if (form.controls.phone.invalid) {
+              <mat-error>Informe DDD + número (10 ou 11 dígitos).</mat-error>
+            }
+          </mat-form-field>
+          <mat-checkbox formControlName="phone_is_whatsapp">Este número é WhatsApp</mat-checkbox>
+        </div>
+
+        <mat-form-field>
+          <mat-label>Endereço</mat-label>
+          <input
+            matInput
+            formControlName="address"
+            maxlength="200"
+            placeholder="Rua, número, bairro, cidade - UF"
+          />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Fuso horário</mat-label>
+          <mat-select formControlName="timezone">
+            @for (tz of timezones; track tz.value) {
+              <mat-option [value]="tz.value">{{ tz.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <button mat-flat-button type="submit" [disabled]="saving()">
+          {{ saving() ? 'Salvando...' : 'Salvar' }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+}

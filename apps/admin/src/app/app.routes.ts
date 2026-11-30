@@ -59,6 +59,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/customers/customers-page').then((m) => m.CustomersPage),
       },
+      {
+        path: 'business',
+        title: 'Meu negócio · Agendei',
+        loadComponent: () =>
+          import('./features/business/business-page').then((m) => m.BusinessPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },
