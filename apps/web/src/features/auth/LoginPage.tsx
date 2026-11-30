@@ -2,6 +2,7 @@ import { isAuthApiError } from '@supabase/supabase-js';
 import { useActionState } from 'react';
 import { useSearchParams } from 'react-router';
 import { safeRedirectPath } from '../../shared/lib/redirect';
+import { Icon } from '../../shared/ui/Icon';
 import { sendMagicLink } from './data/auth.repository';
 
 type LoginState =
@@ -34,9 +35,12 @@ export function LoginPage() {
 
   if (state.status === 'sent') {
     return (
-      <section className="mx-auto max-w-sm py-12 text-center" aria-live="polite">
+      <section className="mx-auto max-w-sm animate-fade-up py-12 text-center" aria-live="polite">
         <title>Verifique seu e-mail · Agendei</title>
-        <h1 className="text-2xl font-bold">Verifique seu e-mail</h1>
+        <span className="bg-gradient-brand mx-auto grid size-16 animate-pop place-items-center rounded-3xl text-white shadow-xl shadow-brand-600/30">
+          <Icon name="mail" className="size-8" />
+        </span>
+        <h1 className="mt-6 text-2xl font-extrabold">Verifique seu e-mail</h1>
         <p className="mt-3 text-slate-600 dark:text-slate-300">
           Enviamos um link de acesso para <strong>{state.email}</strong>. Abra-o neste mesmo
           navegador.
@@ -46,16 +50,16 @@ export function LoginPage() {
   }
 
   return (
-    <section className="mx-auto max-w-sm py-12">
+    <section className="surface mx-auto max-w-sm animate-fade-up p-6 sm:mt-8 sm:p-8">
       <title>Entrar · Agendei</title>
-      <h1 className="text-2xl font-bold">Entrar</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight">Entrar</h1>
       <p className="mt-2 text-slate-600 dark:text-slate-300">
         Sem senha: enviamos um link de acesso para o seu e-mail.
       </p>
 
       <form action={formAction} className="mt-6 space-y-4">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium">
+          <label htmlFor="email" className="block text-sm font-semibold">
             E-mail
           </label>
           <input
@@ -65,7 +69,7 @@ export function LoginPage() {
             required
             autoComplete="email"
             placeholder="voce@exemplo.com"
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-brand-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900"
+            className="field"
           />
         </div>
 
@@ -75,11 +79,7 @@ export function LoginPage() {
           </p>
         )}
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700 disabled:opacity-60"
-        >
+        <button type="submit" disabled={isPending} className="btn-primary w-full">
           {isPending ? 'Enviando…' : 'Enviar link de acesso'}
         </button>
       </form>

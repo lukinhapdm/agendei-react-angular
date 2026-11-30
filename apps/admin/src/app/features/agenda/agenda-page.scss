@@ -8,46 +8,102 @@
 
 .toolbar {
   justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.nav {
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
 }
 
 .title {
   margin: 0 0 0 8px;
-  font: var(--mat-sys-title-medium);
-  text-transform: capitalize;
+  font:
+    700 1.05rem/1.3 'Plus Jakarta Sans',
+    sans-serif;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
 }
 
 .days {
   display: grid;
   gap: 12px;
   margin-top: 16px;
-  max-width: 720px;
+  max-width: 760px;
 
   &.week {
     max-width: none;
-    grid-template-columns: repeat(7, minmax(160px, 1fr));
+    grid-template-columns: repeat(7, minmax(170px, 1fr));
     overflow-x: auto;
+    padding-bottom: 8px;
   }
 }
 
 .day {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  animation: fade-up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin: 0;
-    font: var(--mat-sys-title-small);
-    text-transform: capitalize;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font:
+      700 0.9rem/1.3 'Plus Jakarta Sans',
+      sans-serif;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+  }
+
+  .day-label {
+    display: inline-block;
+  }
+
+  .day-label::first-letter {
+    text-transform: uppercase;
+  }
+
+  .count {
+    min-width: 22px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    text-align: center;
+    font-size: 0.75rem;
+    background: light-dark(#f3effe, rgb(168 85 247 / 0.2));
+    color: #7c3aed;
   }
 
   &.today h3 {
-    color: var(--mat-sys-primary);
+    background: var(--brand-gradient);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: var(--brand-glow);
+
+    .count {
+      background: rgb(255 255 255 / 0.25);
+      color: #fff;
+    }
   }
 }
 
 .empty {
-  color: var(--mat-sys-outline);
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--card-border);
+  color: var(--mat-sys-outline);
+  font: var(--mat-sys-body-medium);
 }
 
 @media (max-width: 599px) {

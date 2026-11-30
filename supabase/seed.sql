@@ -27,8 +27,18 @@ begin
   update public.profiles set full_name = 'Carla Cliente', phone = '11988880000'
   where id = v_customer_id;
 
-  insert into public.businesses (name, slug, owner_id)
-  values ('Barbearia Demo', 'barbearia-demo', v_owner_id)
+  insert into public.businesses (
+    name, slug, owner_id, description, phone, phone_is_whatsapp, address
+  )
+  values (
+    'Barbearia Demo',
+    'barbearia-demo',
+    v_owner_id,
+    'Cortes clássicos e modernos, barba na navalha e um bom café enquanto você espera.',
+    '11999990000',
+    true,
+    'Rua Augusta, 1500 - Consolação, São Paulo - SP'
+  )
   returning id into v_business_id;
 
   insert into public.services (business_id, name, duration_min, price_cents)

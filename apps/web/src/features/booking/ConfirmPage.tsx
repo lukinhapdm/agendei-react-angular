@@ -7,7 +7,10 @@ import { appointmentKeys } from '../appointments/data/appointments.queries';
 import { businessBySlugQuery, businessKeys } from '../business/data/business.queries';
 import { profileKeys, ownProfileQuery } from '../profile/data/profile.queries';
 import { updateOwnProfile } from '../profile/data/profile.repository';
+import { Icon } from '../../shared/ui/Icon';
+import { Alert, EmptyState, ErrorState } from '../../shared/ui/States';
 import { BookingForm } from './components/BookingForm';
+import { Stepper } from './components/Stepper';
 import { BookingError, bookAppointment } from './data/booking.repository';
 
 const ERROR_MESSAGES = {
@@ -46,20 +49,24 @@ export function ConfirmPage() {
   });
 
   if (businessQuery.isPending || profileQuery.isPending) {
-    return <p className="text-slate-500">Carregando…</p>;
+    return (
+      <div className="mx-auto max-w-md space-y-4" aria-label="Carregando">
+        <div className="skeleton h-44" />
+        <div className="skeleton h-64" />
+      </div>
+    );
   }
   if (businessQuery.isError || profileQuery.isError) {
-    return <p role="alert">Não foi possível carregar os dados. Recarregue a página.</p>;
+    return <ErrorState message="Não foi possível carregar os dados. Recarregue a página." />;
   }
 
   if (!business || !service || !slot) {
     return (
-      <section className="py-16 text-center">
-        <h1 className="text-2xl font-bold">Agendamento incompleto</h1>
-        <Link to={`/b/${slug}`} className="mt-6 inline-block text-brand-600 hover:underline">
+      <EmptyState icon="calendar" title="Agendamento incompleto">
+        <Link to={`/b/${slug}`} className="btn-primary mt-6">
           Escolher serviço e horário
         </Link>
-      </section>
+      </EmptyState>
     );
   }
 
@@ -71,59 +78,61 @@ export function ConfirmPage() {
   return (
     <article className="mx-auto max-w-md space-y-6">
       <title>{`Confirmar agendamento · ${business.name}`}</title>
-      <header>
-        <Link to={backTo} className="text-sm text-brand-600 hover:underline">
-          ← Trocar horário
+      <Stepper current={2} />
+      <header className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-extrabold">Confirmar agendamento</h1>
+        <Link to={backTo} className="btn-ghost shrink-0 px-3 py-2 text-sm">
+          <Icon name="arrowLeft" className="size-4" /> Trocar horário
         </Link>
-        <h1 className="mt-2 text-2xl font-bold">Confirmar agendamento</h1>
       </header>
 
-      <dl className="space-y-1 rounded-xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex justify-between gap-4">
-          <dt className="text-slate-500">Local</dt>
-          <dd className="font-medium">{business.name}</dd>
-        </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-slate-500">Serviço</dt>
-          <dd className="font-medium">
-            {service.name} · {formatDuration(service.duration_min)}
-          </dd>
-        </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-slate-500">Quando</dt>
-          <dd className="font-medium">
-            {formatInZone(slot, business.timezone, "EEE, dd/MM 'às' HH:mm")}
-          </dd>
-        </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-slate-500">Valor</dt>
-          <dd className="font-medium">{formatPrice(service.price_cents)}</dd>
-        </div>
-      </dl>
+      {/* Resumo em formato de "ticket" */}
+      <div className="bg-gradient-brand relative animate-fade-up overflow-hidden rounded-3xl p-5 text-white shadow-xl shadow-brand-600/30">
+        <div className="absolute -top-10 -right-10 size-40 rounded-full bg-white/15 blur-2xl" />
+        <p className="text-sm text-white/75">{business.name}</p>
+        <p className="mt-1 text-xl font-extrabold">{service.name}</p>
+        <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-dashed border-white/30 pt-4 text-sm">
+          <div className="col-span-2">
+            <dt className="text-white/70">Quando</dt>
+            <dd className="font-bold first-letter:uppercase">
+              {formatInZone(slot, business.timezone, "EEE, dd/MM 'às' HH:mm")}
+            </dd>
+          </div>
+          <div className="text-right">
+            <dt className="text-white/70">Valor</dt>
+            <dd className="font-bold">{formatPrice(service.price_cents)}</dd>
+          </div>
+          <div className="col-span-3">
+            <dt className="sr-only">Duração</dt>
+            <dd className="inline-flex items-center gap-1 text-white/80">
+              <Icon name="clock" className="size-4" /> {formatDuration(service.duration_min)}
+            </dd>
+          </div>
+        </dl>
+      </div>
 
       {booking.isError && (
-        <div
-          role="alert"
-          className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300"
-        >
+        <Alert tone="error">
           {ERROR_MESSAGES[errorCode]}{' '}
           {errorCode === 'slot_unavailable' && (
-            <Link to={backTo} className="font-medium underline">
+            <Link to={backTo} className="font-bold underline">
               Ver horários livres
             </Link>
           )}
-        </div>
+        </Alert>
       )}
 
-      <BookingForm
-        defaultValues={{
-          fullName: profileQuery.data?.full_name ?? '',
-          phone: profileQuery.data?.phone ?? '',
-          notes: '',
-        }}
-        isSubmitting={booking.isPending}
-        onSubmit={(values) => booking.mutate(values)}
-      />
+      <div className="surface animate-fade-up p-5 [animation-delay:100ms]">
+        <BookingForm
+          defaultValues={{
+            fullName: profileQuery.data?.full_name ?? '',
+            phone: profileQuery.data?.phone ?? '',
+            notes: '',
+          }}
+          isSubmitting={booking.isPending}
+          onSubmit={(values) => booking.mutate(values)}
+        />
+      </div>
     </article>
   );
 }

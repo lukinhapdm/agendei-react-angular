@@ -1,4 +1,5 @@
-<h1>Dashboard</h1>
+<h1 class="page-title">Dashboard</h1>
+<p class="page-subtitle">Um resumo de como o seu negócio está indo.</p>
 
 @if (metrics.isLoading() && !metrics.hasValue()) {
   <mat-progress-bar mode="indeterminate" />
@@ -9,23 +10,27 @@
 }
 
 @if (metrics.value(); as m) {
-  <section class="tiles">
-    <mat-card appearance="outlined" class="tile">
+  <section class="tiles fade-up">
+    <mat-card appearance="outlined" class="tile featured">
+      <span class="icon"><mat-icon>today</mat-icon></span>
       <span class="label">Hoje</span>
       <span class="value">{{ m.today_count }}</span>
       <span class="hint">agendamentos ativos</span>
     </mat-card>
     <mat-card appearance="outlined" class="tile">
+      <span class="icon"><mat-icon>date_range</mat-icon></span>
       <span class="label">Próximos 7 dias</span>
       <span class="value">{{ m.next_7_days_count }}</span>
       <span class="hint">agendamentos ativos</span>
     </mat-card>
     <mat-card appearance="outlined" class="tile">
+      <span class="icon"><mat-icon>payments</mat-icon></span>
       <span class="label">Faturado no mês</span>
       <span class="value">{{ m.month_revenue_cents / 100 | currency: 'BRL' }}</span>
       <span class="hint">previsto: {{ m.month_expected_cents / 100 | currency: 'BRL' }}</span>
     </mat-card>
     <mat-card appearance="outlined" class="tile">
+      <span class="icon"><mat-icon>event_busy</mat-icon></span>
       <span class="label">Cancelamentos (30 dias)</span>
       <span class="value">
         {{ m.cancellation_rate_30d === null ? '—' : (m.cancellation_rate_30d | percent: '1.0-1') }}
@@ -34,7 +39,7 @@
     </mat-card>
   </section>
 
-  <section class="panels">
+  <section class="panels fade-up">
     <mat-card appearance="outlined" class="panel">
       <h2>Agendamentos nos próximos 14 dias</h2>
       <app-daily-chart [data]="m.daily_next_14_days" />
@@ -51,7 +56,7 @@
           <span class="rank-count">{{ service.count }}</span>
         </div>
       } @empty {
-        <p class="empty">Ainda sem agendamentos.</p>
+        <p class="empty"><mat-icon>insights</mat-icon> Ainda sem agendamentos.</p>
       }
     </mat-card>
   </section>

@@ -8,8 +8,7 @@ interface BookingFormProps {
   onSubmit: (values: BookingFormOutput) => void;
 }
 
-const inputClass =
-  'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-brand-600 focus:outline-none aria-invalid:border-red-500 dark:border-slate-700 dark:bg-slate-900';
+const inputClass = 'field';
 
 export function BookingForm({ defaultValues, isSubmitting, onSubmit }: BookingFormProps) {
   // Terceiro genérico = tipo já transformado pelo Zod que chega no onSubmit
@@ -25,7 +24,7 @@ export function BookingForm({ defaultValues, isSubmitting, onSubmit }: BookingFo
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
       <div>
-        <label htmlFor="fullName" className="block text-sm font-medium">
+        <label htmlFor="fullName" className="block text-sm font-semibold">
           Nome completo
         </label>
         <input
@@ -36,13 +35,16 @@ export function BookingForm({ defaultValues, isSubmitting, onSubmit }: BookingFo
           className={inputClass}
           {...register('fullName')}
         />
-        <p id="fullName-error" className="mt-1 text-sm text-red-600 dark:text-red-400">
+        <p
+          id="fullName-error"
+          className="mt-1 min-h-5 text-sm text-red-600 empty:min-h-0 dark:text-red-400"
+        >
           {errors.fullName?.message}
         </p>
       </div>
 
       <div>
-        <label htmlFor="phone" className="block text-sm font-medium">
+        <label htmlFor="phone" className="block text-sm font-semibold">
           Telefone (WhatsApp)
         </label>
         <input
@@ -55,13 +57,16 @@ export function BookingForm({ defaultValues, isSubmitting, onSubmit }: BookingFo
           className={inputClass}
           {...register('phone')}
         />
-        <p id="phone-error" className="mt-1 text-sm text-red-600 dark:text-red-400">
+        <p
+          id="phone-error"
+          className="mt-1 min-h-5 text-sm text-red-600 empty:min-h-0 dark:text-red-400"
+        >
           {errors.phone?.message}
         </p>
       </div>
 
       <div>
-        <label htmlFor="notes" className="block text-sm font-medium">
+        <label htmlFor="notes" className="block text-sm font-semibold">
           Observações <span className="font-normal text-slate-500">(opcional)</span>
         </label>
         <textarea
@@ -72,16 +77,21 @@ export function BookingForm({ defaultValues, isSubmitting, onSubmit }: BookingFo
           className={inputClass}
           {...register('notes')}
         />
-        <p id="notes-error" className="mt-1 text-sm text-red-600 dark:text-red-400">
+        <p
+          id="notes-error"
+          className="mt-1 min-h-5 text-sm text-red-600 empty:min-h-0 dark:text-red-400"
+        >
           {errors.notes?.message}
         </p>
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full rounded-lg bg-brand-600 px-4 py-3 font-medium text-white hover:bg-brand-700 disabled:opacity-60"
-      >
+      <button type="submit" disabled={isSubmitting} className="btn-primary w-full py-3.5 text-base">
+        {isSubmitting && (
+          <span
+            className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+            aria-hidden="true"
+          />
+        )}
         {isSubmitting ? 'Confirmando…' : 'Confirmar agendamento'}
       </button>
     </form>
