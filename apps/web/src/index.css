@@ -13,11 +13,121 @@
 }
 
 @theme {
-  --color-brand-50: oklch(0.97 0.02 265);
-  --color-brand-600: oklch(0.51 0.21 265);
-  --color-brand-700: oklch(0.45 0.2 265);
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Violeta elétrico: cor principal da marca */
+  --color-brand-50: oklch(0.97 0.025 295);
+  --color-brand-100: oklch(0.93 0.05 295);
+  --color-brand-200: oklch(0.87 0.09 295);
+  --color-brand-300: oklch(0.78 0.15 295);
+  --color-brand-400: oklch(0.68 0.21 293);
+  --color-brand-500: oklch(0.6 0.25 292);
+  --color-brand-600: oklch(0.53 0.26 292);
+  --color-brand-700: oklch(0.46 0.23 292);
+  --color-brand-800: oklch(0.38 0.18 292);
+  --color-brand-900: oklch(0.3 0.13 292);
+  --color-brand-950: oklch(0.2 0.08 292);
+
+  /* Rosa-choque: par do gradiente */
+  --color-accent-400: oklch(0.72 0.21 355);
+  --color-accent-500: oklch(0.65 0.25 355);
+  --color-accent-600: oklch(0.58 0.24 355);
+
+  /* Laranja: destaques pontuais (preço, selo) */
+  --color-sun-400: oklch(0.8 0.16 65);
+  --color-sun-500: oklch(0.74 0.18 55);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.25s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+  --animate-slide-up: slide-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-float: float 8s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.9);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translate(20px, -20px) scale(1.05);
+    }
+  }
 }
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+@layer base {
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased dark:bg-[oklch(0.15_0.03_290)] dark:text-slate-100;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+}
+
+@utility text-gradient {
+  @apply bg-gradient-to-r from-brand-600 via-accent-500 to-sun-500 bg-clip-text text-transparent dark:from-brand-300 dark:via-accent-400 dark:to-sun-400;
+}
+
+@utility bg-gradient-brand {
+  @apply bg-gradient-to-br from-brand-600 via-brand-500 to-accent-500;
+}
+
+@utility surface {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/5 dark:border-white/10 dark:bg-white/5 dark:shadow-none;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition duration-200 select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-gradient-brand text-white shadow-lg shadow-brand-600/30 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent-500/30;
+}
+
+@utility btn-ghost {
+  @apply btn text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10;
+}
+
+@utility field {
+  @apply mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none aria-invalid:border-red-500 aria-invalid:ring-red-500/15 dark:border-white/15 dark:bg-white/5;
+}
+
+@utility skeleton {
+  @apply animate-shimmer rounded-xl bg-[linear-gradient(90deg,var(--color-slate-200)_25%,var(--color-slate-100)_50%,var(--color-slate-200)_75%)] bg-[length:200%_100%] dark:bg-[linear-gradient(90deg,rgb(255_255_255/0.06)_25%,rgb(255_255_255/0.12)_50%,rgb(255_255_255/0.06)_75%)];
+}
+
+@utility link {
+  @apply font-semibold text-brand-600 underline-offset-4 hover:underline dark:text-brand-300;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -31,11 +31,12 @@ export function ThemeToggle() {
       onClick={cycle}
       title={meta.label}
       aria-label={`${meta.label}. Clique para alternar`}
-      className="rounded-full p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+      className="rounded-xl p-2 text-slate-600 transition hover:bg-slate-100 hover:text-brand-600 active:scale-90 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-brand-200"
     >
       <svg
         viewBox="0 0 24 24"
-        className="size-5"
+        key={mode}
+        className="size-5 animate-pop"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"

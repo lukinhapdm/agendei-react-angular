@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation } from 'react-router';
 import { useAuth } from '../../core/auth/auth-context';
 import { businessKeys } from '../business/data/business.queries';
+import { Alert, EmptyState, ErrorState } from '../../shared/ui/States';
 import { AppointmentCard } from './components/AppointmentCard';
 import { myAppointmentsQuery } from './data/appointments.queries';
 import { cancelAppointment, type MyAppointment } from './data/appointments.repository';
@@ -43,38 +44,44 @@ export function MyAppointmentsPage() {
   const history = all.filter((a) => !upcoming.includes(a)).reverse();
 
   return (
-    <section className="space-y-6">
+    <section className="mx-auto max-w-3xl space-y-8">
       <title>Meus agendamentos · Agendei</title>
       {booked && (
-        <p
-          role="status"
-          className="rounded-lg bg-green-50 p-3 text-sm text-green-800 dark:bg-green-950 dark:text-green-300"
-        >
-          Agendamento confirmado! Você receberá a confirmação do estabelecimento.
-        </p>
+        <Alert tone="success" role="status">
+          <strong>Agendamento confirmado! 🎉</strong> Você receberá a confirmação do
+          estabelecimento.
+        </Alert>
       )}
-      {cancel.isError && (
-        <p
-          role="alert"
-          className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300"
-        >
-          Não foi possível cancelar. Tente novamente.
-        </p>
-      )}
+      {cancel.isError && <Alert tone="error">Não foi possível cancelar. Tente novamente.</Alert>}
 
-      <h1 className="text-2xl font-bold">Meus agendamentos</h1>
+      <header>
+        <h1 className="text-3xl font-extrabold tracking-tight">Meus agendamentos</h1>
+        {!!upcoming.length && (
+          <p className="mt-1 text-slate-600 dark:text-slate-300">
+            Você tem{' '}
+            <strong className="text-brand-700 dark:text-brand-200">{upcoming.length}</strong>{' '}
+            {upcoming.length === 1 ? 'horário marcado' : 'horários marcados'}.
+          </p>
+        )}
+      </header>
 
       {query.isPending ? (
-        <p className="text-slate-500">Carregando…</p>
+        <div className="space-y-3" aria-label="Carregando">
+          <div className="skeleton h-28" />
+          <div className="skeleton h-28" />
+        </div>
       ) : query.isError ? (
-        <p role="alert">Não foi possível carregar seus agendamentos.</p>
+        <ErrorState
+          message="Não foi possível carregar seus agendamentos."
+          onRetry={() => query.refetch()}
+        />
       ) : !all.length ? (
-        <div className="py-8 text-center">
-          <p className="text-slate-600 dark:text-slate-300">Você ainda não tem agendamentos.</p>
-          <Link to="/" className="mt-4 inline-block text-brand-600 hover:underline">
+        <EmptyState icon="calendar" title="Você ainda não tem agendamentos">
+          <p className="mt-1 text-slate-600 dark:text-slate-300">Bora marcar o primeiro?</p>
+          <Link to="/" className="btn-primary mt-6">
             Encontrar um horário
           </Link>
-        </div>
+        </EmptyState>
       ) : (
         <>
           <AppointmentList
@@ -110,7 +117,7 @@ function AppointmentList({
 }: AppointmentListProps) {
   return (
     <div>
-      <h2 className="mb-3 text-lg font-semibold">{title}</h2>
+      <h2 className="mb-3 text-sm font-bold tracking-wide text-slate-500 uppercase">{title}</h2>
       {items.length ? (
         <ul className="space-y-3">
           {items.map((a) => (
@@ -118,7 +125,7 @@ function AppointmentList({
           ))}
         </ul>
       ) : (
-        <p className="text-slate-500">{empty}</p>
+        <p className="surface p-4 text-slate-500">{empty}</p>
       )}
     </div>
   );
