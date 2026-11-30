@@ -7,7 +7,8 @@ import { TimeOffPanel } from './components/time-off-panel';
   selector: 'app-schedule-page',
   imports: [MatTabsModule, WorkingHoursForm, TimeOffPanel],
   template: `
-    <h1>Horários</h1>
+    <h1 class="page-title">Horários</h1>
+    <p class="page-subtitle">Defina quando você atende e registre folgas.</p>
     <mat-tab-group>
       <mat-tab label="Expediente">
         <app-working-hours-form />

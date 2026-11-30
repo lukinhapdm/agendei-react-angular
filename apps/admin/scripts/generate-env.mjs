@@ -4,6 +4,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const env = {
   supabaseUrl: process.env.SUPABASE_URL ?? '',
   supabasePublishableKey: process.env.SUPABASE_PUBLISHABLE_KEY ?? '',
+  // Opcional: endereço da página pública (React), usado no botão "Ver página"
+  webUrl: (process.env.WEB_URL ?? '').replace(/\/$/, ''),
 };
 
 if (!env.supabaseUrl || !env.supabasePublishableKey) {

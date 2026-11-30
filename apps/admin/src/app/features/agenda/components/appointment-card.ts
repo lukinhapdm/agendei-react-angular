@@ -26,6 +26,14 @@ export class AppointmentCard {
   readonly statusChange = output<AppointmentStatus>();
 
   protected readonly statusLabel = APPOINTMENT_STATUS_LABEL;
+  // Rótulo do botão de ação rápida (primeira transição possível)
+  protected readonly actionLabel: Partial<Record<AppointmentStatus, string>> = {
+    confirmed: 'Confirmar',
+    completed: 'Concluir',
+  };
+  protected readonly initial = computed(
+    () => this.item().customer?.full_name?.trim()[0]?.toUpperCase() ?? '?',
+  );
   protected readonly nextStatuses = computed(() => NEXT_STATUSES[this.item().status]);
   protected readonly time = computed(
     () =>

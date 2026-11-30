@@ -22,3 +22,22 @@
 .empty {
   padding: 24px 16px;
 }
+
+.table-wrapper {
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  animation: fade-up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  table {
+    background: transparent;
+  }
+
+  tr.mat-mdc-row {
+    transition: background 0.15s;
+  }
+
+  tr.mat-mdc-row:hover {
+    background: light-dark(#faf8ff, rgb(255 255 255 / 0.03));
+  }
+}

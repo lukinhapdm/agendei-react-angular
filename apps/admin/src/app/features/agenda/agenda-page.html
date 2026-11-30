@@ -1,5 +1,5 @@
 <header class="toolbar">
-  <h1>Agenda</h1>
+  <h1 class="page-title">Agenda</h1>
   <mat-button-toggle-group
     [value]="view()"
     (change)="view.set($event.value)"
@@ -32,7 +32,12 @@
     @for (day of byDay(); track day.date) {
       <section class="day" [class.today]="day.date === today">
         @if (view() === 'week') {
-          <h3>{{ dayLabel(day.date) }}</h3>
+          <h3>
+            <span class="day-label">{{ dayLabel(day.date) }}</span>
+            @if (day.items.length) {
+              <span class="count">{{ day.items.length }}</span>
+            }
+          </h3>
         }
         @for (item of day.items; track item.id) {
           <app-appointment-card
@@ -41,7 +46,10 @@
             (statusChange)="changeStatus(item, $event)"
           />
         } @empty {
-          <p class="empty">Sem agendamentos.</p>
+          <p class="empty">
+            <mat-icon>event_available</mat-icon>
+            Sem agendamentos.
+          </p>
         }
       </section>
     }

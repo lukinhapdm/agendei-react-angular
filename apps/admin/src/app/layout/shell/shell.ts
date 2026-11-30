@@ -5,12 +5,12 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { map } from 'rxjs';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { formatInZone } from '@agendei/shared';
 import { AppointmentsRealtime } from '../../core/realtime/appointments-realtime.service';
+import { env } from '../../../environments/env';
 import { NAV_ITEMS } from './nav-items';
 import { ThemeToggle } from '../../shared/ui/theme-toggle';
 import { AuthService } from '../../core/auth/auth.service';
@@ -24,7 +24,6 @@ import { BusinessStore } from '../../core/business/business.store';
     RouterLinkActive,
     MatSidenavModule,
     MatToolbarModule,
-    MatListModule,
     MatIconModule,
     MatButtonModule,
     ThemeToggle,
@@ -39,8 +38,26 @@ export class Shell {
   private readonly businessStore = inject(BusinessStore);
 
   protected readonly businessName = computed(() => this.businessStore.business()?.name);
+  protected readonly businessSlug = computed(() => this.businessStore.business()?.slug);
+  protected readonly businessLogo = computed(() => this.businessStore.business()?.logo_url);
+  protected readonly initials = computed(() =>
+    (this.businessName() ?? '')
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase(),
+  );
+  protected readonly publicUrl = computed(() =>
+    env.webUrl ? `${env.webUrl}/b/${this.businessSlug()}` : null,
+  );
+  protected readonly greeting = computed(() => {
+    const hour = new Date().getHours();
+    return hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
+  });
   protected readonly userEmail = computed(() => this.auth.user()?.email);
   protected readonly navItems = NAV_ITEMS;
+  protected readonly bottomItems = NAV_ITEMS.slice(0, 4);
 
   // Converte o Observable do CDK em signal para usar direto no template
   protected readonly isMobile = toSignal(

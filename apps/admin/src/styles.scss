@@ -4,9 +4,60 @@ html {
   color-scheme: light dark;
   @include mat.theme(
     (
-      color: mat.$violet-palette,
-      typography: Roboto,
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$magenta-palette,
+      ),
+      typography: (
+        plain-family: 'Plus Jakarta Sans',
+        brand-family: 'Plus Jakarta Sans',
+        bold-weight: 700,
+        medium-weight: 600,
+      ),
       density: 0,
+    )
+  );
+
+  // Cantos mais arredondados em todo o Material
+  --mat-sys-corner-medium: 16px;
+  --mat-sys-corner-large: 20px;
+
+  // Identidade compartilhada com a página pública
+  --brand-gradient: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #ec4899 100%);
+  --brand-glow: 0 10px 30px -10px rgb(124 58 237 / 0.55);
+  --brand-sun: #f59e0b;
+  --app-bg: light-dark(#f7f6fb, #110d1c);
+  --card-bg: light-dark(#ffffff, rgb(255 255 255 / 0.04));
+  --card-border: light-dark(rgb(15 23 42 / 0.08), rgb(255 255 255 / 0.08));
+
+  @include mat.card-overrides(
+    (
+      outlined-container-color: var(--card-bg),
+      outlined-outline-color: var(--card-border),
+      outlined-container-shape: 20px,
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 12px,
+      outlined-container-shape: 12px,
+      text-container-shape: 12px,
+      protected-container-shape: 12px,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 12px,
+    )
+  );
+  @include mat.snack-bar-overrides(
+    (
+      container-shape: 14px,
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-shape: 24px,
     )
   );
 }
@@ -18,7 +69,98 @@ body {
 
 body {
   margin: 0;
-  font-family: Roboto, sans-serif;
-  background: var(--mat-sys-surface);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--app-bg);
   color: var(--mat-sys-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(168 85 247 / 0.25);
+}
+
+// Botão principal com gradiente da marca
+.mat-mdc-unelevated-button:not(:disabled) {
+  --mat-button-filled-label-text-color: #fff;
+  background: var(--brand-gradient);
+  color: #fff;
+  box-shadow: var(--brand-glow);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 34px -10px rgb(236 72 153 / 0.55);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.mat-mdc-card-title {
+  font-weight: 700 !important;
+}
+
+// Utilitários globais -------------------------------------------------------
+
+.page-title {
+  margin: 0 0 4px;
+  font:
+    800 clamp(1.6rem, 1.2rem + 1.5vw, 2.1rem) / 1.2 'Plus Jakarta Sans',
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  margin: 0 0 24px;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-large);
+}
+
+.text-gradient {
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

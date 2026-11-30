@@ -1,41 +1,76 @@
 <mat-sidenav-container class="container">
   <mat-sidenav #sidenav [mode]="sidenavMode()" [opened]="!isMobile()" class="sidenav">
-    <div class="brand">Agendei</div>
-    <mat-nav-list>
+    <a routerLink="/dashboard" class="brand" (click)="isMobile() && sidenav.close()">
+      <img src="favicon.svg" alt="" width="36" height="36" />
+      <span>Agend<span class="text-gradient">ei</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Menu principal">
       @for (item of navItems; track item.path) {
         <a
-          mat-list-item
+          class="nav-item"
           [routerLink]="item.path"
-          routerLinkActive
-          #rla="routerLinkActive"
-          [activated]="rla.isActive"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
           (click)="isMobile() && sidenav.close()"
         >
-          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-          <span matListItemTitle>{{ item.label }}</span>
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
         </a>
       }
-    </mat-nav-list>
+    </nav>
+
+    <a routerLink="/business" class="business" (click)="isMobile() && sidenav.close()">
+      @if (businessLogo(); as logo) {
+        <img [src]="logo" alt="" class="avatar" />
+      } @else {
+        <span class="avatar initials">{{ initials() }}</span>
+      }
+      <span class="business-info">
+        <strong>{{ businessName() }}</strong>
+        <small>/b/{{ businessSlug() }}</small>
+      </span>
+    </a>
   </mat-sidenav>
 
-  <mat-sidenav-content>
-    <mat-toolbar class="toolbar">
+  <mat-sidenav-content class="main">
+    <header class="toolbar">
       @if (isMobile()) {
         <button mat-icon-button aria-label="Abrir menu" (click)="sidenav.toggle()">
           <mat-icon>menu</mat-icon>
         </button>
       }
-      <span>{{ businessName() }}</span>
+      <div class="greeting">
+        <small>{{ greeting() }} 👋</small>
+        <strong>{{ businessName() }}</strong>
+      </div>
       <span class="spacer"></span>
+      @if (publicUrl(); as url) {
+        <a mat-stroked-button class="public-link" [href]="url" target="_blank" rel="noopener">
+          <mat-icon>open_in_new</mat-icon>
+          Ver página
+        </a>
+      }
       <span class="email">{{ userEmail() }}</span>
       <app-theme-toggle />
       <button mat-icon-button aria-label="Sair" (click)="signOut()">
         <mat-icon>logout</mat-icon>
       </button>
-    </mat-toolbar>
+    </header>
 
     <main class="content">
       <router-outlet />
     </main>
+
+    @if (isMobile()) {
+      <nav class="bottom-nav" aria-label="Atalhos">
+        @for (item of bottomItems; track item.path) {
+          <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+    }
   </mat-sidenav-content>
 </mat-sidenav-container>
