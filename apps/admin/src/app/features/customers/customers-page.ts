@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
+// Placeholder: lista de clientes ainda não implementada
 @Component({
   selector: 'app-customers-page',
   imports: [MatIconModule],

@@ -4,12 +4,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ThemeService } from '../../core/theme/theme.service';
 
+// Ícone e texto exibidos para cada modo de tema
 const META = {
   system: { icon: 'brightness_auto', label: 'Tema: automático' },
   light: { icon: 'light_mode', label: 'Tema: claro' },
   dark: { icon: 'dark_mode', label: 'Tema: escuro' },
 } as const;
 
+// Botão que alterna entre tema automático, claro e escuro
 @Component({
   selector: 'app-theme-toggle',
   imports: [MatButtonModule, MatIconModule, MatTooltipModule],

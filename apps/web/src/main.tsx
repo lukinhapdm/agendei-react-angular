@@ -9,6 +9,7 @@ import { queryClient } from './core/query/query-client';
 import { ThemeProvider } from './core/theme/ThemeProvider';
 import './index.css';
 
+// Ordem dos providers: cache de dados > sessão > tema > rotas
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
@@ -17,6 +18,7 @@ createRoot(document.getElementById('root')!).render(
           <RouterProvider router={router} />
         </ThemeProvider>
       </AuthProvider>
+      {/* Painel de debug do React Query; só aparece em desenvolvimento */}
       <ReactQueryDevtools />
     </QueryClientProvider>
   </StrictMode>,

@@ -3,6 +3,7 @@ import { formatDuration, formatPrice } from '../../../shared/lib/format';
 import { Icon } from '../../../shared/ui/Icon';
 import type { PublicService } from '../data/business.repository';
 
+// Cards de serviços; cada um leva ao agendamento já com o serviço escolhido
 export function ServiceList({ services }: { services: PublicService[] }) {
   if (!services.length) {
     return <p className="text-slate-500">Nenhum serviço disponível no momento.</p>;

@@ -3,6 +3,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { WorkingHoursForm } from './components/working-hours-form';
 import { TimeOffPanel } from './components/time-off-panel';
 
+// Página de horários: abas de expediente semanal e folgas
 @Component({
   selector: 'app-schedule-page',
   imports: [MatTabsModule, WorkingHoursForm, TimeOffPanel],

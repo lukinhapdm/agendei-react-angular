@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTheme, type ThemeMode } from '../../core/theme/theme-context';
 
+// Rótulo e ícone SVG de cada modo de tema
 const META: Record<ThemeMode, { label: string; icon: ReactNode }> = {
   system: {
     label: 'Tema: automático',
@@ -35,6 +36,7 @@ export function ThemeToggle() {
     >
       <svg
         viewBox="0 0 24 24"
+        // key muda com o modo para reiniciar a animação do ícone
         key={mode}
         className="size-5 animate-pop"
         fill="none"

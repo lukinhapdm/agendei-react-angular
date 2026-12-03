@@ -1,12 +1,14 @@
 import { Link } from 'react-router';
 import { Icon, type IconName } from '../../shared/ui/Icon';
 
+// Passos do "como funciona" exibidos na home
 const STEPS: { icon: IconName; title: string; text: string }[] = [
   { icon: 'sparkles', title: 'Escolha o serviço', text: 'Veja preços e duração antes de decidir.' },
   { icon: 'calendar', title: 'Pegue um horário', text: 'Só aparecem horários realmente livres.' },
   { icon: 'check', title: 'Pronto!', text: 'Confirmação na hora, sem ligação nem espera.' },
 ];
 
+// Página inicial: apresentação e link para o negócio de exemplo
 export function HomePage() {
   return (
     <div className="space-y-16 py-6 sm:py-12">

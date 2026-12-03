@@ -7,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { AuthService } from '../../core/auth/auth.service';
 
+// Traduz mensagens de erro do Supabase Auth para o usuário
 const ERROR_MESSAGES: Record<string, string> = {
   'User already registered': 'Já existe uma conta com este e-mail.',
 };
@@ -51,6 +52,7 @@ export class SignupPage {
     this.errorMessage.set(null);
     try {
       const { fullName, email, password } = this.form.getRawValue();
+      // Sem sessão = Supabase exige confirmar o e-mail antes de entrar
       const loggedIn = await this.auth.signUp(fullName, email, password);
       if (loggedIn) await this.router.navigateByUrl('/onboarding');
       else this.awaitingConfirmation.set(true);

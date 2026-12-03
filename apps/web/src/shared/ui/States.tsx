@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from './Icon';
 
+// Aviso de erro com botão opcional de tentar de novo
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <div
@@ -18,6 +19,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
   );
 }
 
+// Estado vazio com ícone, título e conteúdo extra opcional
 export function EmptyState({
   icon,
   title,
@@ -38,6 +40,7 @@ export function EmptyState({
   );
 }
 
+// Mensagem de sucesso ou erro; use role="status" para avisos não urgentes
 export function Alert({
   tone,
   children,
