@@ -6,6 +6,7 @@ import { ServiceList } from './components/ServiceList';
 import { WorkingHoursTable } from './components/WorkingHoursTable';
 import { businessBySlugQuery } from './data/business.queries';
 
+// Página pública do negócio (/b/:slug) com serviços e horários
 export function BusinessPage() {
   const { slug = '' } = useParams<{ slug: string }>();
   const { data: business, isPending, isError, refetch } = useQuery(businessBySlugQuery(slug));
@@ -26,6 +27,7 @@ export function BusinessPage() {
     return <ErrorState message="Não foi possível carregar o negócio." onRetry={() => refetch()} />;
   }
 
+  // Consulta ok mas sem resultado: slug inexistente
   if (!business) {
     return (
       <EmptyState icon="store" title="Negócio não encontrado">
@@ -37,6 +39,7 @@ export function BusinessPage() {
 
   return (
     <article className="space-y-10">
+      {/* React 19 move <title> para o <head> automaticamente */}
       <title>{`${business.name} · Agendei`}</title>
       <BusinessHeader business={business} />
 

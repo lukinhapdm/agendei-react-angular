@@ -8,6 +8,7 @@ export interface ConfirmDialogData {
   confirmLabel?: string;
 }
 
+// Diálogo genérico de confirmação; fecha retornando true ou false
 @Component({
   selector: 'app-confirm-dialog',
   imports: [MatDialogModule, MatButtonModule],

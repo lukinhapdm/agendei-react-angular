@@ -1,5 +1,6 @@
 import { supabase } from '../../../core/supabase/client';
 
+// Lê nome e telefone do usuário logado (RLS só libera o próprio perfil)
 export async function getOwnProfile(userId: string) {
   const { data, error } = await supabase
     .from('profiles')
@@ -11,6 +12,7 @@ export async function getOwnProfile(userId: string) {
   return data;
 }
 
+// Salva nome e telefone do usuário logado
 export async function updateOwnProfile(
   userId: string,
   changes: { full_name: string; phone: string },

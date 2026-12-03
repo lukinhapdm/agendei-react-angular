@@ -1,7 +1,9 @@
 import { Icon } from '../../../shared/ui/Icon';
 
+// Etapas do fluxo de agendamento, na ordem exibida
 const STEPS = ['Serviço', 'Horário', 'Confirmar'];
 
+// Indicador de progresso; current é o índice da etapa atual (0 a 2)
 export function Stepper({ current }: { current: number }) {
   return (
     <ol
