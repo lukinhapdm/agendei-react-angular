@@ -5,6 +5,7 @@ packages:
 # Binários já vêm prontos; evita o aviso de scripts ignorados
 ignoredBuiltDependencies:
   - '@parcel/watcher'
+  - '@scarf/scarf'
   - esbuild
   - lmdb
   - msgpackr-extract

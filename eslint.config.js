@@ -50,6 +50,11 @@ export default tseslint.config(
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
   },
 
+  {
+    files: ['apps/api/**/*.ts'],
+    languageOptions: { globals: globals.node },
+  },
+
   // Desliga regras de estilo que conflitam com o Prettier
   prettier,
 );

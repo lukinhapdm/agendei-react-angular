@@ -4,12 +4,13 @@
 
 Online booking platform for small businesses (barbershops, salons, studios). Customers pick a service, see the free time slots and book in a few taps. Owners manage their calendar, services, opening hours and business profile, and follow their metrics in real time.
 
-A portfolio and learning project built as a **monorepo with two front-ends in different frameworks** (React and Angular) on top of the same Supabase back-end, to compare both ecosystems solving the same problems.
+A portfolio and learning project built as a **monorepo with two front-ends in different frameworks** (React and Angular) on top of the same Supabase back-end, to compare both ecosystems solving the same problems. A NestJS REST API exposes the same domain to other clients.
 
 | App                        | Audience  | Stack   | Production                                                                               |
 | -------------------------- | --------- | ------- | ---------------------------------------------------------------------------------------- |
 | [`apps/web`](apps/web)     | Customers | React   | [agendei-react-angular.vercel.app](https://agendei-react-angular.vercel.app)             |
 | [`apps/admin`](apps/admin) | Owners    | Angular | [agendei-react-angular-admin.vercel.app](https://agendei-react-angular-admin.vercel.app) |
+| [`apps/api`](apps/api)     | Clients   | NestJS  | Swagger at `/docs`                                                                       |
 
 > The UI is in Brazilian Portuguese, since the product targets Brazilian businesses.
 
@@ -64,7 +65,9 @@ flowchart LR
     admin["apps/admin<br/>Angular 22"]
     shared["packages/shared<br/>DB types, Zod, dates"]
     web --> shared
+    api["apps/api<br/>NestJS 12"]
     admin --> shared
+    api --> shared
   end
 
   subgraph Supabase
@@ -78,6 +81,7 @@ flowchart LR
   end
 
   web -->|supabase-js| auth & rpc & db
+  api -->|supabase-js + user JWT| auth & rpc & db
   admin -->|supabase-js| auth & db & storage
   rt -->|new bookings| admin
 
@@ -175,6 +179,22 @@ erDiagram
   }
 ```
 
+## REST API
+
+`apps/api` is a NestJS 12 app that exposes the booking domain over REST. It has no database access of its own: each request uses supabase-js with the caller's JWT, so the same RLS policies and RPCs protect the data. Interactive docs (Swagger) are served at `/docs`.
+
+| Method  | Route                         | Auth   | Description                              |
+| ------- | ----------------------------- | ------ | ---------------------------------------- |
+| `GET`   | `/health`                     | –      | Health check                             |
+| `GET`   | `/v1/businesses/:slug`        | –      | Public business page, services and hours |
+| `GET`   | `/v1/businesses/:id/slots`    | –      | Free slots (`?service_id=&date=`)        |
+| `GET`   | `/v1/businesses/:id/metrics`  | Owner  | Dashboard metrics                        |
+| `POST`  | `/v1/appointments`            | Bearer | Books a slot (`409` when taken)          |
+| `GET`   | `/v1/appointments/me`         | Bearer | The caller's appointments                |
+| `PATCH` | `/v1/appointments/:id/cancel` | Bearer | Cancels one of the caller's appointments |
+
+`Bearer` is the Supabase Auth access token. On Vercel, create a project with root directory `apps/api` (the `nestjs` preset is set in `vercel.json`) and the variables `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, optionally, `CORS_ORIGINS`.
+
 ## Stack
 
 | Layer    | Technologies                                                                                    |
@@ -182,7 +202,7 @@ erDiagram
 | Web      | React 19, Vite, TypeScript, React Router 7, TanStack Query 5, React Hook Form + Zod, Tailwind 4 |
 | Admin    | Angular 22 (standalone, zoneless, Signals, `resource()`), Reactive Forms, Angular Material 3    |
 | Shared   | Types generated from Supabase, Zod schemas, `date-fns` + `@date-fns/tz`                         |
-| Back-end | Supabase: Postgres, Auth, Storage, Realtime, RLS, SQL RPCs                                      |
+| Back-end | Supabase: Postgres, Auth, Storage, Realtime, RLS, SQL RPCs; NestJS REST API with Swagger        |
 | Quality  | ESLint (flat config), Prettier, Vitest, Testing Library, Playwright, GitHub Actions             |
 | Delivery | pnpm workspaces, Turborepo, Vercel                                                              |
 
@@ -192,6 +212,7 @@ erDiagram
 apps/
   web/                 React: features/{business,booking,auth,appointments,profile}, core/, shared/ui, e2e/
   admin/               Angular: features/{agenda,services,schedule,dashboard,business,...}, core/, shared/
+  api/                 NestJS: businesses, appointments, auth guard, Swagger
 packages/
   shared/              DB types, Zod schemas, date and slug utilities
 supabase/
@@ -222,14 +243,18 @@ cp apps/web/.env.example apps/web/.env.local
 cp apps/admin/.env.example apps/admin/.env.local
 ```
 
+```bash
+cp apps/api/.env.example apps/api/.env
+```
+
 On the admin, `WEB_URL` is optional: when set to the customer app URL, it enables the "Ver página" (view page) button in the header.
 
 **Commands** (from the root):
 
 | Command         | What it does                                                  |
 | --------------- | ------------------------------------------------------------- |
-| `pnpm dev`      | web on `localhost:5173` and admin on `localhost:4200`         |
-| `pnpm test`     | unit tests (Vitest) for the three packages                    |
+| `pnpm dev`      | web `:5173`, admin `:4200` and API `:3000` (Swagger `/docs`)  |
+| `pnpm test`     | unit tests (Vitest) for all packages                          |
 | `pnpm test:e2e` | web e2e tests (Playwright) against a mocked Supabase          |
 | `pnpm check`    | formatting, lint, types, tests and build (the same as CI)     |
 | `pnpm db:types` | regenerates the database types (`SUPABASE_DB_URL=<postgres>`) |
