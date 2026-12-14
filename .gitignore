@@ -8,6 +8,7 @@ node_modules/
 # Builds and caches
 dist/
 .turbo/
+.vercel/
 .angular/
 coverage/
 dist-e2e/

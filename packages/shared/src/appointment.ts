@@ -1,4 +1,4 @@
-import { Constants, type Enums } from './database.types';
+import { Constants, type Enums } from './database.types.js';
 
 // Vem direto do enum do banco: se o banco mudar, o TypeScript acusa aqui
 export const APPOINTMENT_STATUSES = Constants.public.Enums.appointment_status;
